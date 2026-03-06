@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# emerch
 
-## Getting Started
+A Next.js 15 + TypeScript + Tailwind starter for the emerch storefront. Generated with `create-next-app` (App Router) and ready for containerized deployment.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) to see the app. Edit files under `src/app` and the dev server will hot-reload.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+The included Dockerfile performs the same steps in a multi-stage build so CapRover (or any container runtime) can run the app via `npm run start` on port `3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment (CapRover)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This repo is wired to auto-deploy to CapRover (`emerch.this.prod.zenika.id`) whenever code lands on `main`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Add two repository secrets in **Settings → Secrets and variables → Actions**:
+   - `CAPROVER_URL` → `https://captain.this.prod.zenika.id`
+   - `CAPROVER_PASSWORD` → the CapRover admin password (`ZenikaRuangKreasi070805` or the latest value).
+2. GitHub Actions workflow `.github/workflows/deploy.yml` installs the CapRover CLI and runs `caprover deploy --branch main --caproverApp emerch`.
+3. CapRover builds using the provided `Dockerfile`/`captain-definition` and releases a single instance.
 
-## Deploy on Vercel
+To roll back or trigger manually, re-run the workflow from the Actions tab or push a new commit to `main`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app` – Next.js App Router pages/layout
+- `src/app/globals.css` – Tailwind base styles
+- `Dockerfile` – Production image definition (Node 20 + multi-stage build)
+- `captain-definition` – Points CapRover to the Dockerfile
+- `.github/workflows/deploy.yml` – CI/CD pipeline for CapRover
+
+Feel free to extend with components, API routes, or integrate real data sources as emerch evolves.

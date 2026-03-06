@@ -1,0 +1,8 @@
+.next
+node_modules
+.git
+.gitignore
+npm-debug.log
+Dockerfile
+captain-definition
+.github
