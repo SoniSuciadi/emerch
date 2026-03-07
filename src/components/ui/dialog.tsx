@@ -35,19 +35,20 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
     return (
       <div
         ref={overlayRef}
-        className="fixed inset-0 z-40 flex items-end justify-center bg-black/30 px-4 pb-6 pt-10 sm:items-center"
+        className="fixed inset-0 z-40 flex items-end justify-center bg-black/30 px-0 pb-safe pt-10 sm:items-center sm:px-4"
         onClick={(event) => {
           if (event.target === overlayRef.current) setOpen(false);
         }}
       >
         <div
           className={clsx(
-            "glass-panel w-full max-w-2xl space-y-6 bg-white p-6 shadow-soft",
-            wide && "max-w-3xl",
+            "w-full rounded-t-[32px] bg-white p-6 shadow-soft sm:rounded-[32px]",
+            "sm:glass-panel sm:max-w-2xl",
+            wide && "sm:max-w-3xl",
           )}
         >
           {title && (
-            <div className="flex items-center justify-between">
+            <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-[var(--foreground)]">
                 {title}
               </h3>
@@ -55,7 +56,7 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
                 onClick={() => setOpen(false)}
                 className="rounded-full bg-[var(--muted)] px-3 py-1 text-sm"
               >
-                Esc
+                Tutup
               </button>
             </div>
           )}
